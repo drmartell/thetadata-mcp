@@ -149,6 +149,42 @@ uv run ruff format .
 uv run python generate_endpoint_docs.py
 ```
 
+### Testing
+
+```bash
+# Run the test suite (no ThetaData terminal or API keys required —
+# the backend is mocked via httpx.MockTransport)
+uv run pytest -v
+```
+
+The suite covers the subscription-tier helpers, the date/format-rewriting
+transport, generated tool metadata (tier tags, descriptions, schemas),
+end-to-end tool calls through an in-memory MCP client, and the endpoint
+docs generator.
+
+### Evals
+
+`evals/run_eval.py` scores whether an LLM picks the right MCP tool for
+natural-language requests in `evals/dataset.json` — including tricky cases
+like snapshot vs. history vs. at-time and the various greeks endpoints.
+
+```bash
+# Install eval dependencies (OpenAI + Anthropic SDKs)
+uv sync --group eval
+
+# Auto-detects provider from OPENAI_API_KEY / ANTHROPIC_API_KEY
+uv run python evals/run_eval.py
+
+# Pick a provider/model explicitly, save results, gate on accuracy
+uv run python evals/run_eval.py --provider anthropic --model claude-haiku-4-5 \
+    --output results.json --threshold 0.85
+```
+
+`OPENAI_BASE_URL` is honored for OpenAI-compatible endpoints, and
+`EVAL_MODEL` sets a default model. The eval hits a real LLM so it is not
+part of `pytest`; a dataset-validity test keeps `dataset.json` in sync
+with the real tool list.
+
 ### Regenerating Endpoint Documentation
 
 The `generate_endpoint_docs.py` script reads the `x-min-subscription` field from `openapiv3_updated.yaml` and regenerates the markdown files in `endpoints_by_subscription/`. Each tier file shows all endpoints available at that subscription level and below (cumulative):

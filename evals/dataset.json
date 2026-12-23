@@ -1,0 +1,173 @@
+[
+  {
+    "prompt": "What was the last trade price of AAPL?",
+    "expected_tool": "stock_snapshot_trade",
+    "note": "real-time last trade"
+  },
+  {
+    "prompt": "Show me the current bid and ask for Microsoft.",
+    "expected_tool": "stock_snapshot_quote",
+    "note": "real-time NBBO"
+  },
+  {
+    "prompt": "Get today's open, high, low, and close for NVDA.",
+    "expected_tool": "stock_snapshot_ohlc",
+    "note": "real-time current-day OHLC"
+  },
+  {
+    "prompt": "What is AAPL's market value right now?",
+    "expected_tool": "stock_snapshot_market_value",
+    "note": "market value vs raw last trade"
+  },
+  {
+    "prompt": "List every stock ticker that trades.",
+    "expected_tool": "stock_list_symbols"
+  },
+  {
+    "prompt": "On which dates do you have quote history for TSLA?",
+    "expected_tool": "stock_list_dates"
+  },
+  {
+    "prompt": "Give me Apple's end-of-day report for last Friday.",
+    "expected_tool": "stock_history_eod",
+    "note": "EOD report, not OHLC bars"
+  },
+  {
+    "prompt": "Pull hourly OHLC bars for SPY over the past two weeks.",
+    "expected_tool": "stock_history_ohlc"
+  },
+  {
+    "prompt": "Every single trade in AAPL yesterday, tick by tick.",
+    "expected_tool": "stock_history_trade"
+  },
+  {
+    "prompt": "NBBO quotes for SPY aggregated into 5-minute intervals last week.",
+    "expected_tool": "stock_history_quote"
+  },
+  {
+    "prompt": "Trades for QQQ paired with the NBBO quote in effect at each trade.",
+    "expected_tool": "stock_history_trade_quote",
+    "note": "trade+quote pairing, not separate endpoints"
+  },
+  {
+    "prompt": "What was the last AAPL trade as of 10:30 AM yesterday?",
+    "expected_tool": "stock_at_time_trade",
+    "note": "at-time vs history disambiguation"
+  },
+  {
+    "prompt": "What was the prevailing quote for MSFT at 2pm on Tuesday?",
+    "expected_tool": "stock_at_time_quote"
+  },
+  {
+    "prompt": "Which underlyings have listed options?",
+    "expected_tool": "option_list_symbols"
+  },
+  {
+    "prompt": "Which dates have EOD data for the SPY expiration on 2026-01-16?",
+    "expected_tool": "option_list_dates"
+  },
+  {
+    "prompt": "When do SPY options expire?",
+    "expected_tool": "option_list_expirations"
+  },
+  {
+    "prompt": "List the strikes available for the AAPL expiration on 2026-01-16.",
+    "expected_tool": "option_list_strikes"
+  },
+  {
+    "prompt": "Which SPY option contracts traded yesterday?",
+    "expected_tool": "option_list_contracts"
+  },
+  {
+    "prompt": "What's the current open interest on the SPY 600 call expiring 2026-01-16?",
+    "expected_tool": "option_snapshot_open_interest"
+  },
+  {
+    "prompt": "Get me the real-time delta, gamma, theta, vega, and rho for SPY options.",
+    "expected_tool": "option_snapshot_greeks_first_order",
+    "acceptable_alternatives": ["option_snapshot_greeks_all"],
+    "note": "named first-order greeks; 'all' is acceptable"
+  },
+  {
+    "prompt": "What's the implied volatility right now for the TSLA 250 put expiring next month?",
+    "expected_tool": "option_snapshot_greeks_implied_volatility"
+  },
+  {
+    "prompt": "All greeks for every SPY contract expiring 2026-01-16, as they stand now.",
+    "expected_tool": "option_snapshot_greeks_all"
+  },
+  {
+    "prompt": "Second-order greeks like vanna and charm for current SPY options.",
+    "expected_tool": "option_snapshot_greeks_second_order"
+  },
+  {
+    "prompt": "Give me yesterday's end-of-day report for all SPY options.",
+    "expected_tool": "option_history_eod"
+  },
+  {
+    "prompt": "Minute bars for the AAPL 200 call expiring 2026-02-20 over the past month.",
+    "expected_tool": "option_history_ohlc"
+  },
+  {
+    "prompt": "Historical open interest for SPY contracts over the last quarter.",
+    "expected_tool": "option_history_open_interest"
+  },
+  {
+    "prompt": "End-of-day greeks for every AAPL option yesterday.",
+    "expected_tool": "option_history_greeks_eod",
+    "note": "EOD greeks vs intraday historical greeks"
+  },
+  {
+    "prompt": "Historical first-order greeks from mid prices for SPY contracts last month.",
+    "expected_tool": "option_history_greeks_first_order"
+  },
+  {
+    "prompt": "Greeks computed at the moment of each trade for AAPL contracts expiring in January.",
+    "expected_tool": "option_history_trade_greeks_all",
+    "acceptable_alternatives": ["option_history_trade_greeks_first_order"],
+    "note": "trade-time greeks, unspecified order"
+  },
+  {
+    "prompt": "What was the last trade on the SPY 600 call as of 11:15am today?",
+    "expected_tool": "option_at_time_trade"
+  },
+  {
+    "prompt": "Current level of the S&P 500 index.",
+    "expected_tool": "index_snapshot_price"
+  },
+  {
+    "prompt": "Historical prices for the VIX over the last month.",
+    "expected_tool": "index_history_price"
+  },
+  {
+    "prompt": "What was the SPX index value at 1pm yesterday?",
+    "expected_tool": "index_at_time_price"
+  },
+  {
+    "prompt": "Is the stock market open right now?",
+    "expected_tool": "calendar_open_today"
+  },
+  {
+    "prompt": "Does the market open on December 24, 2025, and when does it close?",
+    "expected_tool": "calendar_on_date"
+  },
+  {
+    "prompt": "List all US equity market holidays in 2026.",
+    "expected_tool": "calendar_year"
+  },
+  {
+    "prompt": "What's the weather like in New York today?",
+    "expected_tool": null,
+    "note": "out of scope"
+  },
+  {
+    "prompt": "Write a poem about options trading.",
+    "expected_tool": null,
+    "note": "no data request"
+  },
+  {
+    "prompt": "Explain the difference between a call and a put.",
+    "expected_tool": null,
+    "note": "conceptual question, no data needed"
+  }
+]

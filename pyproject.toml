@@ -17,6 +17,11 @@ dev = [
     "pytest-asyncio>=0.23.0",
     "ruff>=0.5.0",
 ]
+# Optional: only needed to run evals/run_eval.py (uv sync --group eval)
+eval = [
+    "openai>=1.40.0",
+    "anthropic>=0.40.0",
+]
 
 [project.scripts]
 thetadata-mcp = "server:main"
@@ -40,3 +45,4 @@ select = ["E", "F", "I", "N", "W", "UP"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+pythonpath = ["."]
